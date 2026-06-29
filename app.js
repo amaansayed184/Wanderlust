@@ -23,8 +23,7 @@ const listingRouter = require("./routes/listing.js");
 const reviewRouter = require("./routes/review.js");
 const userRouter = require("./routes/user.js");
 
-let dbUrl =
-  "mongodb://messilionel7861_db_user:uDeyPoARg0lobP1W@ac-cci7l7l-shard-00-00.bz7aqgc.mongodb.net:27017,ac-cci7l7l-shard-00-01.bz7aqgc.mongodb.net:27017,ac-cci7l7l-shard-00-02.bz7aqgc.mongodb.net:27017/?ssl=true&replicaSet=atlas-zcf77f-shard-0&authSource=admin&appName=Cluster0";
+let dbUrl = process.env.ATLASDB_URL || "mongodb://127.0.0.1:27017/wanderlust";
 main()
   .then(() => console.log("connected to DB"))
   .catch((err) => console.log(err));
@@ -47,8 +46,8 @@ const store = MongoStore.create({
   mongoUrl: dbUrl,
 });
 
-store.on("error",()=>{
-console.log("error: ",err)
+store.on("error", (err) => {
+console.log("error: ", err)
 })
 
 // Session config
